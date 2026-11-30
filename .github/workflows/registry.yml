@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '26.10.0'
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14.8'
       - run: make install
@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14.8'
       - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt --component clippy
@@ -48,3 +48,17 @@ jobs:
       - run: cargo +1.98.1 test --manifest-path tools/evidence-explorer/Cargo.toml --locked
       - run: cargo +1.98.1 build --manifest-path tools/evidence-explorer/Cargo.toml --locked
       - run: PYTHONDONTWRITEBYTECODE=1 python3 tools/evidence-explorer/tests/package_roundtrip.py
+  # Reference implementation for the intercept-hook spec v1.1 (docs/reviews/…).
+  # Core is tested natively; the Workers adapter is linted for wasm32. The e2e
+  # smoke (reference/e2e/smoke.py) needs wrangler dev and is run by hand.
+  icih-reference:
+    runs-on: ubuntu-latest
+    env:
+      MANIFEST: docs/reviews/informed-consent-intercept-hook/reference/Cargo.toml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+      - run: cargo +1.98.1 fmt --manifest-path "$MANIFEST" --all -- --check
+      - run: cargo +1.98.1 test --manifest-path "$MANIFEST" --locked -p icih-core
+      - run: cargo +1.98.1 clippy --manifest-path "$MANIFEST" --locked -p icih-core --all-targets -- -D warnings
+      - run: cargo +1.98.1 clippy --manifest-path "$MANIFEST" --locked -p icih-worker --target wasm32-unknown-unknown -- -D warnings
