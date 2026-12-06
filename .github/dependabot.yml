@@ -64,6 +64,12 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    # init and analyze must run the same codeql-action release. Ungrouped, Dependabot
+    # bumps them in separate PRs and each one fails CodeQL on its own (2026-12-06).
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
     schedule:
       interval: "weekly"
       day: "monday"
