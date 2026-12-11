@@ -253,3 +253,20 @@ User requested signed/verified tags, GitHub releases, clearer descriptions, tigh
   permission policy, so the checks ran on the container's Node and Python.
   The API token saved on the "mazzeleczzare.com" environment is still there;
   the owner can remove it in the environment's settings.
+
+- 2026-12-11: The owner asked for the IF-Guide analysis to be added to the
+  research site. Added it as a fourth worked research object
+  (`docs/research-object/examples/if-guide-adversarial-read.json`): a review of
+  a published paper, graded `none`, with six claims, each carrying the standing
+  its claim graph gave it. It cites the IF-Guide fork's files by URL pinned to
+  commit 486ba06c with a SHA-256 for each; all ten hashes were re-fetched and
+  matched. Decisions: (1) the execution stage is `draft`, not recorded, because
+  the one pipeline check on two public Pythia models kept no output files; (2)
+  the publication stage is `absent` and no publication decision is recorded,
+  because adding source does not publish and deployment is manual; (3) the
+  persona-gate experiment and the lacuna-lab design were not added, since the
+  first has no harness and the second was read only in part. Regenerated
+  `lab.html` and `research-objects.json`; registry tests (53) and typecheck
+  pass. Not deployed. The contract README gains a dated note (gap 7:
+  recomputing a published number has no stage). The paper's authors were not
+  contacted; whether to tell them before deployment is the owner's call.

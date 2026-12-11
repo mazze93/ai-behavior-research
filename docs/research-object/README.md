@@ -1,6 +1,6 @@
 # Research object contract
 
-Version 0.1 · 2026-11-13 · status: draft, in use for three worked examples
+Version 0.1 · 2026-11-13 · status: draft, in use for four worked examples
 
 A research object is the record of one investigation from its question to its
 publication. It is the unit this site is organised around. A study page is a
@@ -97,13 +97,14 @@ is. The checker confirms the shape. It cannot confirm the event happened.
 A `private` reference declares that a record exists somewhere a reader cannot
 check. It is a disclosure, not evidence a reader can use.
 
-## The three worked examples
+## The four worked examples
 
 | Object | Module | Stated grade | Ceiling | Furthest recorded stage |
 | --- | --- | --- | --- | --- |
 | [Identity Dissolution](examples/identity-dissolution.json) | factorial model experiment | smoke | exploratory | analysis |
 | [Persona Integrity](examples/persona-integrity.json) | human annotation | none | none | protocol (frozen) |
 | [The Intentional Fragility](examples/intentional-fragility.json) | claim graph | none | none | claim |
+| [IF-Guide: an adversarial read](examples/if-guide-adversarial-read.json) | claim graph | none | none | claim |
 
 No object has a recorded review or publication. That is the current state of
 the work, and the examples are meant to show it.
@@ -165,3 +166,27 @@ them.
 Bump the version in `SCHEMA` and in this file together. Record the reason in
 `docs/journal/DECISIONS.md`. Corrections to this document are added as dated
 notes.
+
+## Note, 2026-12-11: a fourth example, and what it shows
+
+The fourth object is a review of someone else's paper, built from public
+inputs: [IF-Guide: an adversarial read](examples/if-guide-adversarial-read.json).
+It bears on two of the open questions above.
+
+- **Gap 4 (the claim graph has a richer ledger).** Its claim stage cites a
+  `bearing` fold (`fold.json`) and the ledger it came from, both pinned to a
+  commit with a SHA-256, instead of a private export. The contract still has no
+  field for a standing such as "fragile" or "gone". Each claim carries its
+  standing in a stated limit, which a reader can see and a checker cannot read.
+- **A new gap, 7: recomputing a published number has no stage.** The review
+  re-derives figures from the paper's own tables and from index files shipped
+  with its code. That is analysis, but the analysis stage rests on observation
+  and execution, and no run produced these numbers. The object cites the
+  recomputation as claim evidence and leaves analysis absent, with a limit that
+  says so. A contract that is to cover reviews of published work needs a stage,
+  or a rule, for this.
+
+Its references are `url` kinds pinned to a commit of a repository outside this
+one, so the tests do not check that they resolve or that the hashes match; only
+`repo` references get that check. The hashes were computed from the pinned
+commit when the object was written.
