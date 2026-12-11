@@ -30,7 +30,7 @@ function confirmatory(): ResearchObject {
 
 test('every example is consistent and its repository references resolve', () => {
   const files = fs.readdirSync(EXAMPLES).filter(f => f.endsWith('.json'));
-  assert.equal(files.length, 3);
+  assert.equal(files.length, 4);
   for (const file of files) {
     const object = load(file);
     assert.deepEqual(checkResearchObject(object), [], file);
@@ -56,6 +56,8 @@ test('the examples sit at the grades their records support', () => {
   assert.equal(load('identity-dissolution.json').evidence_grade, 'smoke');
   assert.equal(gradeCeiling(load('persona-integrity.json')), 'none');
   assert.equal(gradeCeiling(load('intentional-fragility.json')), 'none');
+  assert.equal(gradeCeiling(load('if-guide-adversarial-read.json')), 'none');
+  assert.equal(load('if-guide-adversarial-read.json').evidence_grade, 'none');
 });
 
 test('a complete confirmatory object passes', () => assert.deepEqual(checkResearchObject(confirmatory()), []));
