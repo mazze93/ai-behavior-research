@@ -91,7 +91,7 @@ export function renderLab(objects: ResearchObject[], caps: Capabilities): string
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The research lifecycle / Research</title>
-  <meta name="description" content="What this research infrastructure does today, part by part, and where three investigations stand from question to publication.">
+  <meta name="description" content="What this research infrastructure does today, part by part, and where each investigation stands from question to publication.">
   <link rel="canonical" href="https://research.mazzeleczzare.com/lab.html">
   <link rel="stylesheet" href="/type.css"><link rel="stylesheet" href="/hub.css"><link rel="stylesheet" href="/research-notes.css">
 </head>
@@ -111,7 +111,7 @@ export function renderLab(objects: ResearchObject[], caps: Capabilities): string
       <p>Each investigation is one versioned record that runs through nine stages:</p>
       <p><strong>${stageLine}</strong></p>
       <p>A stage is absent, draft, recorded, frozen or not applicable. A stage can be recorded only when the stages it rests on are settled. A claim must link its evidence and state its limits. An evidence grade cannot exceed what the recorded stages support. Publication is recorded only as a named person’s decision, and peer review or a DOI only as an outside event with its own record.</p>
-      <p>A record that passes these checks is consistent. That does not make it correct, and a hash identifies bytes, not truth. <a href="${CONTRACT_URL}">Read the contract</a> or <a href="/research-objects.json">download the three records below</a>.</p>
+      <p>A record that passes these checks is consistent. That does not make it correct, and a hash identifies bytes, not truth. <a href="${CONTRACT_URL}">Read the contract</a> or <a href="/research-objects.json">download the records below</a>.</p>
     </section>
     ${objects.map(objectSection).join('\n    ')}
     <footer><span>Mazze LeCzzare Frazer / Generated from research-object v0.1</span><a href="/method.html">Methods and limits</a><a href="/">Research index</a></footer>
