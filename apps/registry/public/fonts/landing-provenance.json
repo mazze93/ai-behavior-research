@@ -15,13 +15,13 @@
   {
     "family": "Manrope",
     "package": "@fontsource-variable/manrope",
-    "version": "5.3.0",
+    "version": "5.3.2",
     "file": "Manrope-Latin.woff2",
-    "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
     "license": {
       "type": "OFL-1.1",
       "url": "https://openfontlicense.org",
-      "attribution": "Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)"
+      "attribution": "Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)"
     },
     "scope": "unmodified Latin webfont; open approximation, not the referenced commercial family"
   }
