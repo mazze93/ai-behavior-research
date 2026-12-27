@@ -12,6 +12,7 @@
 - [Persona Integrity](https://research.mazzeleczzare.com/studies/persona-integrity): separate categorical annotation instrument.
 - [Visual evidence](https://research.mazzeleczzare.com/explorers/index.html): selected public releases and Rust-generated views.
 - [Analysis desk](https://research.mazzeleczzare.com/prepare.html): reproducible analysis and publication preparation.
+- [Claude Science bench](https://research.mazzeleczzare.com/claude_science_bench.py): opens one public release with the lab’s pinned verifier and writes a receipt. Read `permitted_use` in the receipt before interpreting anything. Model-assisted analysis is not independent review.
 - [Release index](https://research.mazzeleczzare.com/api/releases): public JSON release identifiers and SHA-256 values.
 
 - [Hugging Face evidence snapshot](https://huggingface.co/datasets/mazzeleczzare/identity-dissolution-evidence/tree/8bdbc469dfab9f3a3795217dde5c69c5ae260b06): verified projections of two technical smoke releases; source hashes and scoped reuse terms included. Exact exporter reproduction requires private repository access. This is not a research benchmark or full evidence archive.

@@ -253,3 +253,12 @@ User requested signed/verified tags, GitHub releases, clearer descriptions, tigh
   permission policy, so the checks ran on the container's Node and Python.
   The API token saved on the "mazzeleczzare.com" environment is still there;
   the owner can remove it in the environment's settings.
+
+- 2026-12-27: Claude Science is connected as an analysis bench for published
+  releases, not as an instrument, rater or publication path. It runs the
+  existing verifier, pinned by hash, instead of new statistics, so its numbers
+  match the command line. Each run writes a receipt whose `permitted_use` caps
+  the claim; refused evidence is recorded, and wrong bytes write nothing.
+  Rejected: a second analysis script (two sources of truth), and access to
+  private runs (no release path, and it would need a credential). Reverse by
+  reverting the branch; there is no migration or Worker change.

@@ -35,9 +35,9 @@
       "id": "analyze",
       "name": "Analyze",
       "status": "limited",
-      "today": "Verify a released Identity Dissolution bundle and reproduce its analysis package from the published script. Failed runs stay missing; they are not counted as zero.",
+      "today": "Verify a released Identity Dissolution bundle and reproduce its analysis package from the published script. Failed runs stay missing; they are not counted as zero. The same verified package can be opened in Claude Science, with a receipt that limits what may be claimed.",
       "missing": "Analysis for annotation data. Any declared link between a kind of evidence and the methods that are valid for it.",
-      "links": [{"href": "/prepare.html", "label": "Analysis desk"}, {"href": "/analysis.py", "label": "Analysis script"}]
+      "links": [{"href": "/prepare.html", "label": "Analysis desk"}, {"href": "/analysis.py", "label": "Analysis script"}, {"href": "/claude_science_bench.py", "label": "Claude Science bench"}]
     },
     {
       "id": "collaborate",

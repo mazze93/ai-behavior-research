@@ -131,3 +131,13 @@ To resume: phases 3 and 4 need a machine with its own Wrangler login. Follow
 docs/research-hub/lifecycle-release-2026-11-13.md. Do not retry from a cloud
 session: the asset upload fails there.
 
+## 2026-12-27 — Claude Science bench
+
+- [x] Verifier run in Claude Science on both live releases; hashes match.
+- [x] Bench, Analysis desk step 04, receipt, tests and docs.
+- [ ] Merge the pull request from `feat/claude-science-bench`.
+- [ ] Deploy the web Worker. This also ships `/lab.html`, still 404 in
+      production on this date. Follow docs/research-hub/lifecycle-release-2026-11-13.md
+      with the new source SHA and a scope that names both changes.
+- [ ] After deployment, paste a request from the live page and confirm it runs.
+- [ ] Sync the Research mirror to the merge commit.
