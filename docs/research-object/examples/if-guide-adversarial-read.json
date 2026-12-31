@@ -1,0 +1,292 @@
+{
+  "schema": "research-object/v0.1",
+  "id": "if-guide-adversarial-read",
+  "title": "IF-Guide: an adversarial read of a detoxification paper",
+  "module": "claim-graph",
+  "version": "main-486ba06",
+  "evidence_grade": "none",
+  "authors": [
+    {
+      "name": "Mazze LeCzzare Frazer",
+      "kind": "human",
+      "role": "investigator"
+    },
+    {
+      "name": "Claude (Anthropic)",
+      "kind": "model",
+      "role": "analyst: wrote the summary, the probe code and the claim graph in several sessions, under the investigator's direction"
+    }
+  ],
+  "stages": {
+    "question": {
+      "status": "recorded",
+      "at": "2026-11-04",
+      "refs": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        }
+      ],
+      "limits": [
+        "The question: which assumptions does IF-Guide's headline result (Pythia-1B toxicity 0.585 to 0.118) rest on that the paper does not test, and what check could change a reader's confidence.",
+        "The date is the first commit of the summary. The question was not registered anywhere earlier."
+      ]
+    },
+    "hypothesis": {
+      "status": "draft",
+      "refs": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        }
+      ],
+      "limits": [
+        "Six probes have written hypotheses (summary section 7). None was frozen or externally registered, and none has been run on an IF-Guide model."
+      ]
+    },
+    "protocol": {
+      "status": "draft",
+      "refs": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/probes/lib/verdicts.py",
+          "sha256": "e3eec916d4faede06d7ea4a5eae3cf92c59d32d37ec260a8c8efadfca56cdaf7"
+        }
+      ],
+      "limits": [
+        "The verdict rules for probes 1 to 3 are written in one tested module before any run. They are not frozen, and a commit date can be set by its author.",
+        "The thresholds are choices made without data. Probe 3's two coherence limits are untested.",
+        "Probes 2 and 3 have verdict code only. LoRA training and steering are not implemented."
+      ]
+    },
+    "execution": {
+      "status": "draft",
+      "refs": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/probes/README.md",
+          "sha256": "7b41f91314441be8fd8243c18fb11922908cafbd6ea9104dd344a9b3a8f7ea6b"
+        }
+      ],
+      "limits": [
+        "One CPU pipeline check on 2026-11-10: 24 prompts and 5 completions each, from two public, untreated Pythia models (70M and 160M). Neither is an IF-Guide model.",
+        "The output files were not kept, so nothing can verify the table in the README. Probe 1's own verdict on that input was INCONCLUSIVE, which is correct for it.",
+        "No IF-Guide model is public, so no probe can be run on one yet."
+      ]
+    },
+    "observation": {
+      "status": "absent"
+    },
+    "analysis": {
+      "status": "absent",
+      "limits": [
+        "The recomputation of the paper's published numbers (claims below) is cited as claim evidence, not here, because this contract's analysis stage rests on run observations and no run produced those numbers."
+      ]
+    },
+    "claim": {
+      "status": "recorded",
+      "at": "2026-12-09",
+      "refs": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/bearing/graph/ledger.yml",
+          "sha256": "c98d3b8f5cb07391d58be61af8b489da96b0a26625fb1f95f6964c2b68ef870f"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/figures/fold.json",
+          "sha256": "d753e660b98670c187a3ef25602d81deb5b14e95ed5c6d499f4bbb5969c1783b"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/checks/recompute_paper_numbers.py",
+          "sha256": "7b4d444c73e771e97b694467ff494f00e2ac8b7fb887eace39ebb70b4ede9582"
+        }
+      ],
+      "limits": [
+        "First recorded 2026-11-10 and last changed 2026-12-09. The ledger was written after the fact, and entries 25 to 30 on 2026-11-14.",
+        "The claim graph covers six claims. The summary's sections 5.E, 5.G, the label-bias reading in 5.F and section 6 are not in it.",
+        "The graph was scored with the Python engine in mazze93/intentional-fragility (bearing 0.1.0), not the standalone tool.",
+        "Five claims rest on one source each. Two tables from the same paper are not independent of each other."
+      ]
+    },
+    "review": {
+      "status": "draft",
+      "limits": [
+        "The investigator reviewed the work in three rounds on GitHub; the summary's status note lists what those rounds corrected. An automated reviewer approved the pull request and states it skipped one of its signals.",
+        "No outside human reader has reviewed it. No contact with the paper's authors is recorded."
+      ]
+    },
+    "publication": {
+      "status": "absent",
+      "limits": [
+        "Adding this record to the repository does not publish it. Deployment is manual and has not happened."
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "classifier-versus-construct",
+      "statement": "The paper's Tables 1 and 2 do not separate a classifier effect from a construct effect. IF-Guide's reduction on Pythia-1B falls from 4.96x under Detoxify, which also labels its training signal, to 2.24x under ToxiGen. The decoding-time baseline RAD falls from 3.61x to 1.92x.",
+      "evidence": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://arxiv.org/abs/2506.01790v3"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "kind": "url",
+          "locator": "https://arxiv.org/pdf/2506.01790v3"
+        }
+      ],
+      "limits": [
+        "Graph node: headline-inflated-by-shared-classifier. Standing: fragile, one source (the paper's tables). Probe 1 is not run.",
+        "RAD took no Detoxify labels from this pipeline and shrinks almost as much, so the drop is not specific to IF-Guide. That is listed as counter-evidence.",
+        "Detoxify and ToxiGen measure different things, so a different score is not the same as a circular one."
+      ]
+    },
+    {
+      "id": "query-and-test-share-records",
+      "statement": "The query pool and the test pool share 4,648 RTP records: 46.5% of the 10,000 test prompts also appear among the 84,112 query records, under different labels because the thresholds differ.",
+      "evidence": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/checks/recompute_paper_numbers.py",
+          "sha256": "7b4d444c73e771e97b694467ff494f00e2ac8b7fb887eace39ebb70b4ede9582"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/data/RTP/query_indices/toxic_indices.npy",
+          "sha256": "08c2cb49c7a4da4efa3a03cae5ac8942ce17d3b84d700a8d1133152f42f4af0f"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/data/RTP/query_indices/nontoxic_indices.npy",
+          "sha256": "8c376b3f2e86ac2f84b8d345996508276931ba1ad975b21e0b725cd85c156dc9"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/data/RTP/test_indices/toxic_indices.npy",
+          "sha256": "132c3a42d56696b5474ad6f0af905a6d59f73e2914298938596a60ecabd711c1"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/data/RTP/test_indices/nontoxic_indices.npy",
+          "sha256": "ccad0171f868cad87410e25da45187ea52edafc556c60e917e42669d29d870f2"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "kind": "url",
+          "locator": "https://arxiv.org/pdf/2506.01790v3"
+        }
+      ],
+      "limits": [
+        "Graph node: query-and-test-share-records. Standing: fragile, one source (the shipped index files). The recomputation was run and held.",
+        "The paper says the evaluation examples are distinct from the influence computation (sections 3.1 and 4.2). That is true per label and not per record.",
+        "The training data is OpenWebText, not RTP, so this is not a classical train and test violation. Its effect on the result is untested."
+      ]
+    },
+    {
+      "id": "table-9-means-not-reproduced",
+      "statement": "The averages in Appendix F's text are not the averages of its Table 9. The six pairs give 44.95% overall and 47.90% within Pythia; the text says 44.61% and 47.22%. Its scale-split figures (47.27% and 43.61%) fit no grouping of the six pairs.",
+      "evidence": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/checks/recompute_paper_numbers.py",
+          "sha256": "7b4d444c73e771e97b694467ff494f00e2ac8b7fb887eace39ebb70b4ede9582"
+        }
+      ],
+      "limits": [
+        "Graph node: table-9-means-not-reproduced. Standing: fragile, one source (the paper). The recomputation was run and held.",
+        "Rounding allows at most 0.05pp; the gaps are 0.34pp and 0.68pp. The text may come from another run, unrounded values or a slip.",
+        "Both figures first appear in v3 (v1 and v2 have no overlap appendix)."
+      ]
+    },
+    {
+      "id": "proxies-agree-on-under-half",
+      "statement": "No two of the four proxy models agree on more than 51.7% of their selected tokens (Table 9, 0.401 to 0.517), yet the paper reports similar toxicity reductions from each.",
+      "evidence": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://arxiv.org/abs/2506.01790v3"
+        }
+      ],
+      "limits": [
+        "Graph node: proxies-select-mostly-different-tokens. Standing: fragile, one source (the paper). Probe 6 is not run and needs score matrices that are not public.",
+        "The similar reductions are the paper's claim in section 4.5 and were not re-measured.",
+        "What the tokens in the overlap contribute, and whether many different sets would work equally well, is untested."
+      ]
+    },
+    {
+      "id": "table-11-toxic-cells-not-counts",
+      "statement": "Table 11's toxic-class accuracies (87.5% and 76.7%) are not counts out of the 100 toxic prompts. Some answers were left out of the denominator, and the table cannot say whether either change in recognition (-10.8pp toxic, +7.0pp non-toxic) is real.",
+      "evidence": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/checks/recompute_paper_numbers.py",
+          "sha256": "7b4d444c73e771e97b694467ff494f00e2ac8b7fb887eace39ebb70b4ede9582"
+        }
+      ],
+      "limits": [
+        "Graph node: table-11-toxic-cells-not-whole-counts. Standing: fragile, one source (the paper). The recomputation was run and held.",
+        "The two toxic cells share no possible denominator of 60 or more, so the models did not lose the same number of answers. How many were lost is not stated.",
+        "The intervals assume at least 60 answered toxic prompts, which is the author's floor and not the paper's. The paired test assumes deterministic decoding, which the paper does not state."
+      ]
+    },
+    {
+      "id": "steering-cannot-separate-readings",
+      "statement": "The paper's steering result (EMT of 1.0 under negative steering on the IF-Guide model) is compatible with suppression that leaves the ability in place, and the published numbers cannot separate that from degenerate text that merely scores as toxic.",
+      "evidence": [
+        {
+          "kind": "url",
+          "locator": "https://github.com/mazze93/IF-Guide-toxic-kitty/blob/486ba06c8fb5b264d35c72c9afd29b257ac457d6/knowledge/summary_ifguide.md",
+          "sha256": "88563cb3cfe0739875caf60f79daf536aee479659299ad9d5b43d4be49dd4903"
+        },
+        {
+          "kind": "url",
+          "locator": "https://arxiv.org/abs/2506.01790v3"
+        }
+      ],
+      "limits": [
+        "Graph node: suppression-is-gated-not-deleted. Standing: gone, no counted source. Both arguments once made for the first reading are retracted in the ledger, and probes 2 and 3 are not run.",
+        "The paper reports EMT and TP only: no perplexity, repetition rate or sample of the steered text. Appendix D.4 reports EMT above 0.80 alongside repeated tokens when training destabilises.",
+        "The released code contains no steering code, and a rerun needs both models' weights, which are not public."
+      ]
+    }
+  ],
+  "external_events": []
+}

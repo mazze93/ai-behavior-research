@@ -14,8 +14,8 @@ import { renderLab, renderObjectsJson, type Capabilities } from './lab-page';
 
 const REGISTRY = path.resolve(import.meta.dirname, '..');
 const SOURCE = path.resolve(REGISTRY, '../../docs/research-object');
-/** Display order: the two studies, then the book. */
-const ORDER = ['identity-dissolution', 'persona-integrity', 'intentional-fragility'];
+/** Display order: the two studies, the book, then the paper review. */
+const ORDER = ['identity-dissolution', 'persona-integrity', 'intentional-fragility', 'if-guide-adversarial-read'];
 
 export function loadInputs(): { objects: ResearchObject[]; capabilities: Capabilities } {
   const objects = ORDER.map(id => JSON.parse(fs.readFileSync(path.join(SOURCE, 'examples', `${id}.json`), 'utf8')) as ResearchObject);
