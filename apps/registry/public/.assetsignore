@@ -6,6 +6,7 @@
 !/*.json
 !/analysis.py
 !/research_package.py
+!/claude_science_bench.py
 # Explicit generated gallery only; no source bundles or Python packages.
 !/explorers/
 !/explorers/rel_*/
